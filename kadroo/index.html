@@ -29,7 +29,7 @@ nav a{margin-right:12px}
 <nav><a href="#gizlilik">Gizlilik ve KVKK</a><a href="#kosullar">Kullanım Koşulları</a><a href="#iletisim">İletişim</a></nav>
 
 <h2 id="gizlilik">1. Gizlilik ve KVKK Aydınlatma Metni</h2>
-<p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında Kadroo'nun hangi bilgileri hangi amaçla işlediğini anlatır. Kadroo üyelik istemez; ad, T.C. kimlik numarası ve telefon numarası sormaz.</p>
+<p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında Kadroo'nun hangi bilgileri hangi amaçla işlediğini anlatır. Kadroo'yu üye olmadan kullanabilirsin; giriş isteğe bağlıdır. Kadroo T.C. kimlik numarası ve telefon numarası sormaz.</p>
 
 <p><strong>Veri sorumlusu:</strong> Muhammet Emin Baytar (gerçek kişi, Türkiye) · E-posta: <a href="mailto:muhammeteminbaytar.dev@gmail.com">muhammeteminbaytar.dev@gmail.com</a></p>
 
@@ -42,8 +42,11 @@ nav a{margin-right:12px}
 <h3>"Bize yaz" ile gönderdiklerin</h3>
 <p>Mesajın, yazdıysan iletişim bilgin, ilgili ilan, ekran adı, platform, işletim sistemi ve uygulama sürümü ile kurulum kimliği Google Firebase (Firestore, Avrupa veri merkezi) üzerinde saklanır ve yalnız mesajını yanıtlamak ile uygulamayı düzeltmek için okunur. Bu mesajların silinmesini yine "Bize yaz" ile ya da aşağıdaki e-posta adresinden isteyebilirsin.</p>
 
+<h3>İsteğe bağlı hesap ve yedek</h3>
+<p>Kadroo'yu üye olmadan kullanabilirsin. İstersen Google ya da Apple ile giriş yapabilirsin; o zaman hesap kimliğin, sağlayıcının verdiği e-posta adresin (Apple'da gizli aktarma adresi olabilir) ve verirsen adın; ayrıca profilin, takip listen, başvurmayacakların, tercih sepetin ve bildirim tercihlerin, başka cihazda geri yükleyebilmen için Google Firebase (Authentication ve Firestore, Avrupa Birliği) üzerinde hesabına bağlı olarak saklanır. Aboneliğin de RevenueCat'te bu hesap kimliğine bağlanır. Hukuki sebep, istediğin hizmetin sunulmasıdır (KVKK 5/2-c). Bu bilgiler hesabını silene kadar saklanır; Ben ekranındaki "Hesabımı sil" hesabını ve yedeğini hemen kalıcı olarak siler.</p>
+
 <h3>Yurt dışına aktarım</h3>
-<p>Yukarıdaki sunucular Türkiye dışında, Avrupa Birliği'ndedir. Bildirimleri açarak veya "Bize yaz" ile mesaj göndererek bu aktarımı kabul etmiş olursun; istemezsen bildirimleri kapalı tutup uygulamanın geri kalanını aynen kullanabilirsin.</p>
+<p>Yukarıdaki sunucular Türkiye dışında, Avrupa Birliği'ndedir. Bildirimleri açarak, giriş yaparak veya "Bize yaz" ile mesaj göndererek bu aktarımı kabul etmiş olursun; istemezsen bildirimleri kapalı tutup uygulamanın geri kalanını aynen kullanabilirsin.</p>
 
 <h3>Reklam ortağı (Google AdMob)</h3>
 <p>Ücretsiz planda Google AdMob üzerinden üç tür reklam gösterilebilir: kendi isteğinle "Reklam izleyerek ... aç" seçeneğine dokunduğunda ödüllü reklam; ilan, kadro ve gündem listelerinin arasında yerleşen ilan benzeri (native) reklamlar; ve ekranlar arası geçişlerde, sınırlı sıklıkta tam ekran (geçiş) reklamları. Kurulumdan sonraki ilk günlerde native ve geçiş reklamı gösterilmez. Kadroo Pro'da hiçbir reklam gösterilmez. Onay tercihlerin (Google UMP ve iOS izleme izni) ilk reklam isteğinden hemen önce, kısa bir açıklama ekranıyla bir kez sorulur. İzin vermezsen reklamlar kişiselleştirilmeden gösterilir ve hiçbir özellik kapanmaz. Onay durumuna göre cihaz reklam kimliği ve temel reklam gösterim/ölçüm verileri Google Ireland Limited / Google LLC tarafından kendi gizlilik politikası kapsamında işlenebilir. KPSS puanın, bölümün veya kişisel profil bilgilerin hiçbir zaman Google AdMob ile paylaşılmaz.</p>
@@ -55,7 +58,7 @@ nav a{margin-right:12px}
 <table>
 <tr><th>Hizmet</th><th>Ne için</th><th>Hangi veri</th></tr>
 <tr><td>Supabase (AB, Frankfurt)</td><td>İlan verisi, bildirim kaydı</td><td>Rastgele kurulum kimliği ve yukarıdaki profil özeti</td></tr>
-<tr><td>Google Firebase (Cloud Messaging, Firestore, AB)</td><td>Bildirim iletimi, "Bize yaz"</td><td>Bildirim anahtarı; "Bize yaz" içeriği</td></tr>
+<tr><td>Google Firebase (Cloud Messaging, Firestore, Authentication, AB)</td><td>Bildirim iletimi, "Bize yaz", isteğe bağlı giriş ve yedek</td><td>Bildirim anahtarı; "Bize yaz" içeriği; giriş yaparsan hesap kimliği, e-posta ve yedeklenen uygulama verileri</td></tr>
 <tr><td>RevenueCat</td><td>Abonelik doğrulama</td><td>Anonim kullanıcı kimliği, abonelik durumu</td></tr>
 <tr><td>Google AdMob</td><td>Ödüllü, native ve geçiş reklamı</td><td>Onaya bağlı reklam kimliği ve ölçüm verisi</td></tr>
 <tr><td>Google Firebase Analytics ve Remote Config</td><td>Kullanım sayımı, reklam sınırlarının uzaktan ayarı</td><td>Ad ve kişisel bilgi içermeyen olay sayımları (ör. reklam teklifinin görülmesi); KPSS puanı, bölüm, ilan ve kurum bilgisi gönderilmez</td></tr>
