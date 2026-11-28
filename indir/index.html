@@ -2,52 +2,353 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kadroo'yu indir</title>
-<meta name="description" content="Kamu ilanlarını bölümüne ve KPSS puanına göre süzen uygulama.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kadroo: sana uyan kamu ilanları</title>
+<meta name="description" content="Bölümüne ve KPSS puanına göre süzülmüş memur ve sözleşmeli personel ilanları. Son başvuru gününü kaçırma.">
+<meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kadroo'yu indir">
-<meta property="og:description" content="Kamu ilanlarını bölümüne ve KPSS puanına göre süzen uygulama.">
+<meta property="og:site_name" content="Kadroo">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kadroo: sana uyan kamu ilanları, tek yerde">
+<meta property="og:description" content="Bölümüne ve KPSS puanına göre süzülmüş memur ve sözleşmeli personel ilanları. Son başvuru gününü kaçırma.">
 <meta property="og:url" content="https://kamualimtakip.github.io/indir/">
 <meta property="og:image" content="https://kamualimtakip.github.io/indir/kadroo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Kadroo simgesi">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kadroo: sana uyan kamu ilanları, tek yerde">
+<meta name="twitter:description" content="Bölümüne ve KPSS puanına göre süzülmüş memur ve sözleşmeli personel ilanları. Son başvuru gününü kaçırma.">
+<meta name="twitter:image" content="https://kamualimtakip.github.io/indir/kadroo.png">
+<link rel="canonical" href="https://kamualimtakip.github.io/indir/">
 <link rel="icon" href="kadroo.png">
+<link rel="apple-touch-icon" href="kadroo.png">
+<link rel="preload" href="inter-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  var ua = navigator.userAgent || "", d = document.documentElement;
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  d.className += ios ? " ios" : (/Android/i.test(ua) ? " android" : " masaustu");
+})();
+</script>
 <style>
-:root{--bg:#fff;--fg:#1a2333;--mut:#5b6678;--acc:#0b7a4b;--line:#e3e7ee}
-@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#e8ecf3;--mut:#a2adc0;--acc:#4cc38a;--line:#25304a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{max-width:420px;margin:0 auto;padding:56px 16px 48px;text-align:center}
-img{width:96px;height:96px;border-radius:22px}
-h1{font-size:1.9rem;margin:.4em 0 .2em}
-p{margin:.4em 0 1.6em}
-.dugme{display:block;min-height:52px;padding:14px 16px;margin:0 0 12px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
-@media (prefers-color-scheme:dark){.dugme{color:#0f172a}}
-.not{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
-.not p{margin:.3em 0}
-a{color:var(--acc)}
+/* Inter, SIL Open Font License 1.1 (OFL_Inter.txt) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(inter-400.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(inter-600.woff2) format("woff2")}
+@font-face{font-family:"Inter Display";font-style:normal;font-weight:700;font-display:swap;src:url(inter-display-700.woff2) format("woff2")}
+
+:root{
+  --zemin:#F6F5F2;--kart:#FFFFFF;--cizgi:#E7E5E0;--cizgi-guclu:#B4B2AB;
+  --murekkep:#16181D;--soluk:#6A6D74;
+  --vurgu:#2747C7;--vurgu-metin:#2340B3;--vurgu-zemin:#EEF1FB;
+  --evet:#1F7A4D;--evet-zemin:#E7F4EC;--evet-cizgi:#C6E6D3;
+  --bil:#946200;--bil-zemin:#FBF2DE;--bil-cizgi:#EEDCAE;
+  --sicak:#B3470F;--sicak-zemin:#FCEDE2;
+  --pro-1:#14204F;--pro-2:#2A44B8;
+  --dugme:#16181D;--dugme-metin:#FFFFFF;--dugme-kenar:transparent;
+  --isik:rgba(39,71,199,.16);--isik-2:rgba(42,68,184,.08);
+  --golge-kart:0 1px 2px rgba(22,24,29,.04),0 8px 24px -12px rgba(22,24,29,.12);
+  --golge-ekran:0 2px 6px rgba(22,24,29,.06),0 24px 48px -20px rgba(20,32,79,.35);
+  --golge-dugme:0 1px 0 rgba(255,255,255,.08) inset,0 8px 20px -8px rgba(22,24,29,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --zemin:#111214;--kart:#1A1B1F;--cizgi:#2A2C31;--cizgi-guclu:#4A4C53;
+    --murekkep:#ECEDEF;--soluk:#9B9EA5;
+    --vurgu:#4A66DA;--vurgu-metin:#AAB9F5;--vurgu-zemin:#1C2140;
+    --evet:#7CC49A;--evet-zemin:#17271E;--evet-cizgi:#264232;
+    --bil:#D9B76E;--bil-zemin:#2A2418;--bil-cizgi:#463C25;
+    --sicak:#E0A174;--sicak-zemin:#2C221B;
+    --dugme:#ECEDEF;--dugme-metin:#111214;--dugme-kenar:transparent;
+    --isik:rgba(74,102,218,.22);--isik-2:rgba(42,68,184,.12);
+    --golge-kart:0 1px 0 rgba(255,255,255,.03) inset,0 12px 28px -16px rgba(0,0,0,.6);
+    --golge-ekran:0 2px 6px rgba(0,0,0,.3),0 28px 56px -24px rgba(0,0,0,.8);
+    --golge-dugme:0 8px 20px -10px rgba(0,0,0,.7);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--zemin);color:var(--murekkep);
+  font:400 16px/1.6 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-feature-settings:"cv11","ss01";
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.kap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+.gorunmez{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Hero */
+.hero{position:relative;padding:56px 0 8px;text-align:center;isolation:isolate;overflow-x:clip}
+.hero::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:-180px;width:900px;height:640px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,var(--isik),transparent 70%),radial-gradient(40% 50% at 70% 60%,var(--isik-2),transparent 70%);
+  pointer-events:none;
+}
+.simge{
+  width:84px;height:84px;margin:0 auto;border-radius:20px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 14px 30px -10px rgba(20,32,79,.55),0 2px 6px rgba(20,32,79,.2);
+}
+.marka{margin:14px 0 0;font:600 15px/1 "Inter",sans-serif;letter-spacing:.02em;color:var(--soluk)}
+.marka b{color:var(--murekkep);font-weight:600}
+h1{
+  margin:22px auto 0;max-width:13ch;
+  font:700 clamp(36px,10.4vw,64px)/1.04 "Inter Display","Inter",sans-serif;letter-spacing:-.032em;
+  text-wrap:balance;
+}
+h1 span{
+  background:linear-gradient(100deg,var(--vurgu) 10%,var(--pro-2) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+@media (prefers-color-scheme:dark){h1 span{background:linear-gradient(100deg,#AAB9F5,#7F95EE)}h1 span{-webkit-background-clip:text;background-clip:text}}
+.alt{margin:18px auto 0;max-width:34ch;font-size:17px;line-height:1.55;color:var(--soluk);text-wrap:pretty}
+
+/* Düğmeler */
+.dugmeler{display:flex;flex-direction:column;gap:12px;max-width:340px;margin:32px auto 0}
+.dugme{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  min-height:58px;padding:10px 26px;border-radius:999px;
+  background:var(--dugme);color:var(--dugme-metin);border:1px solid var(--dugme-kenar);
+  text-decoration:none;box-shadow:var(--golge-dugme);
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.dugme svg{width:24px;height:24px;flex:none}
+.dugme .yazi{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15}
+.dugme .ust{font-size:11.5px;font-weight:400;opacity:.72;letter-spacing:.01em}
+.dugme .ad{font:600 17px/1.2 "Inter",sans-serif;letter-spacing:-.01em}
+.dugme:hover{transform:translateY(-1px)}
+.dugme:active{transform:translateY(0) scale(.985)}
+.dugme:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
+/* Platforma göre: kendi mağazan dolu ve üstte, öteki ikincil */
+html.ios .dugme-apple,html.android .dugme-play{order:-1}
+html.ios .dugme-play,html.android .dugme-apple{
+  background:transparent;color:var(--murekkep);border-color:var(--cizgi-guclu);box-shadow:none;min-height:54px;
+}
+.dugme-not{margin:14px 0 0;font-size:13.5px;color:var(--soluk)}
+.dugme-not span{display:inline-block;margin:0 6px;opacity:.5}
+
+/* Galeri */
+.galeri{position:relative;margin:48px 0 0}
+.serit{
+  display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:12px 16px 36px;scroll-padding:0 16px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.serit::-webkit-scrollbar{display:none}
+.serit figure{margin:0;flex:0 0 min(64vw,260px);scroll-snap-align:center}
+.serit img{width:100%;border-radius:22px;box-shadow:var(--golge-ekran);background:var(--kart)}
+.serit figcaption{margin-top:12px;font-size:13.5px;color:var(--soluk);text-align:center}
+.kaydir-ipucu{margin:-20px 0 0;text-align:center;font-size:12.5px;color:var(--soluk);opacity:.85}
+
+/* Özellikler */
+.bolum{padding:48px 0 0}
+.bolum-baslik{margin:0 auto;max-width:20ch;text-align:center;font:700 clamp(26px,7vw,38px)/1.12 "Inter Display","Inter",sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.bolum-ust{margin:0 0 10px;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--vurgu-metin)}
+.ozellikler{display:grid;gap:14px;margin:28px 0 0;padding:0;list-style:none}
+.ozellik{
+  position:relative;padding:24px 22px;border-radius:22px;background:var(--kart);
+  border:1px solid var(--cizgi);box-shadow:var(--golge-kart);
+}
+.ozellik-ikon{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:14px;
+  background:var(--vurgu-zemin);color:var(--vurgu-metin);
+}
+.ozellik-ikon svg{width:24px;height:24px}
+.ozellik h3{margin:18px 0 6px;font:600 18px/1.3 "Inter",sans-serif;letter-spacing:-.012em}
+.ozellik p{margin:0;color:var(--soluk);font-size:15.5px;line-height:1.55}
+.etiketler{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.etiket{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid}
+.etiket::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.e-evet{color:var(--evet);background:var(--evet-zemin);border-color:var(--evet-cizgi)}
+.e-bil{color:var(--bil);background:var(--bil-zemin);border-color:var(--bil-cizgi)}
+.e-sicak{color:var(--sicak);background:var(--sicak-zemin);border-color:transparent}
+.e-kaynak{color:var(--soluk);background:transparent;border-color:var(--cizgi)}
+.e-kaynak::before{display:none}
+
+/* Kapanış */
+.kapanis{
+  position:relative;overflow:hidden;margin:56px 0 0;padding:40px 22px 34px;border-radius:28px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,var(--pro-1) 0%,var(--pro-2) 100%);
+  box-shadow:0 30px 60px -30px rgba(20,32,79,.7);
+}
+.kapanis::before{
+  content:"";position:absolute;inset:-40% -20% auto auto;width:420px;height:420px;
+  background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);pointer-events:none;
+}
+.kapanis::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.1);pointer-events:none;
+}
+.kapanis img{width:60px;height:60px;margin:0 auto;border-radius:15px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 10px 24px -8px rgba(0,0,0,.5)}
+.kapanis h2{position:relative;margin:18px auto 0;max-width:18ch;font:700 clamp(26px,7vw,36px)/1.12 "Inter Display","Inter",sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.kapanis p{position:relative;margin:10px auto 0;max-width:32ch;color:rgba(255,255,255,.8);font-size:15.5px}
+.kapanis .dugmeler{position:relative;margin-top:26px}
+.kapanis .dugme{background:#fff;color:#14204F;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+html.ios .kapanis .dugme-play,html.android .kapanis .dugme-apple{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.35)}
+.kapanis .dugme:focus-visible{outline-color:#fff}
+
+/* Altlık */
+footer{margin:48px 0 0;padding:28px 0 calc(36px + env(safe-area-inset-bottom));border-top:1px solid var(--cizgi);text-align:center;color:var(--soluk);font-size:14px}
+footer p{margin:0 auto;max-width:40ch}
+.alt-baglantilar{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:14px 0 0}
+.alt-baglantilar a{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;color:var(--murekkep);font-weight:600;text-decoration:none;border-radius:12px}
+.alt-baglantilar a:hover{text-decoration:underline;text-underline-offset:3px}
+.alt-baglantilar a:focus-visible{outline:2px solid var(--vurgu);outline-offset:2px}
+.telif{margin-top:6px!important;font-size:13px;opacity:.85}
+
+/* Masaüstü */
+@media (min-width:760px){
+  .hero{padding-top:88px}
+  .simge{width:96px;height:96px;border-radius:23px}
+  .alt{font-size:19px;max-width:38ch}
+  .dugmeler{flex-direction:row;justify-content:center;max-width:none}
+  .dugme{min-width:236px}
+  html.ios .dugme-play,html.android .dugme-apple{min-height:58px}
+  .galeri{margin-top:72px}
+  .serit{justify-content:center;overflow:visible;padding:12px 16px 24px;gap:24px;max-width:1120px;margin:0 auto}
+  .serit figure{flex:1 1 0;max-width:248px}
+  .serit figure:nth-child(even){transform:translateY(28px)}
+  .kaydir-ipucu{display:none}
+  .bolum{padding-top:96px}
+  .ozellikler{grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .ozellik{padding:28px 26px}
+  .kapanis{margin-top:88px;padding:64px 40px 56px}
+  footer{margin-top:72px}
+}
+
+/* Giriş animasyonu */
+@media (prefers-reduced-motion:no-preference){
+  .gir{animation:gir .7s cubic-bezier(.2,.7,.2,1) both}
+  .g1{animation-delay:.04s}.g2{animation-delay:.1s}.g3{animation-delay:.16s}.g4{animation-delay:.22s}.g5{animation-delay:.3s}.g6{animation-delay:.4s}
+  @keyframes gir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.dugme{transition:none}.dugme:hover,.dugme:active{transform:none}}
 </style>
 </head>
 <body>
+
+<svg class="gorunmez" aria-hidden="true" focusable="false">
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.73c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.66zM14.1 5.98c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="#00D7FE" d="M3.6 2.3c-.23.25-.37.63-.37 1.12v17.16c0 .49.14.87.38 1.12l.06.06 9.6-9.6v-.24l-9.6-9.68z"/><path fill="#FFCE00" d="M16.46 15.37l-3.2-3.2v-.24l3.2-3.2.07.04 3.79 2.16c1.08.61 1.08 1.62 0 2.24l-3.79 2.15z"/><path fill="#FF3A44" d="M16.53 15.33L13.26 12.06 3.6 21.7c.36.38.95.42 1.62.05l11.31-6.42"/><path fill="#00F076" d="M16.53 8.79L5.22 2.37c-.67-.38-1.26-.33-1.62.05l9.66 9.64 3.27-3.27z"/></symbol>
+</svg>
+
 <main>
-<img src="kadroo.png" alt="Kadroo logosu" width="96" height="96">
-<h1>Kadroo</h1>
-<p>Kamu ilanlarını bölümüne ve KPSS puanına göre süzen uygulama.</p>
-<a class="dugme" href="https://apps.apple.com/app/id6838302573">App Store'dan indir</a>
-<a class="dugme" href="https://play.google.com/store/apps/details?id=com.kamualimtakip.kamualim_app">Google Play'den indir</a>
-<div class="not">
-<p>Kadroo resmî bir devlet uygulaması değildir.</p>
-<p><a href="https://kamualimtakip.github.io/kadroo/">Gizlilik</a></p>
-</div>
+  <header class="hero">
+    <div class="kap">
+      <img class="simge gir g1" src="kadroo.png" alt="Kadroo uygulama simgesi" width="96" height="96">
+      <p class="marka gir g1"><b>Kadroo</b> · Kamu ilanı takibi</p>
+      <h1 class="gir g2">Sana uyan kamu ilanları, <span>tek yerde.</span></h1>
+      <p class="alt gir g3">Bölümüne ve KPSS puanına göre süzülmüş memur ve sözleşmeli personel ilanları. Son başvuru gününü kaçırma.</p>
+
+      <div class="dugmeler gir g4">
+        <a class="dugme dugme-apple" href="https://apps.apple.com/app/id6838302573" rel="noopener">
+          <svg aria-hidden="true"><use href="#apple"/></svg>
+          <span class="yazi"><span class="ust">iPhone için</span><span class="ad">App Store'dan indir</span></span>
+        </a>
+        <a class="dugme dugme-play" href="https://play.google.com/store/apps/details?id=com.kamualimtakip.kamualim_app" rel="noopener">
+          <svg aria-hidden="true"><use href="#play"/></svg>
+          <span class="yazi"><span class="ust">Android için</span><span class="ad">Google Play'den indir</span></span>
+        </a>
+      </div>
+      <p class="dugme-not gir g5">Ücretsiz indirilir<span aria-hidden="true">•</span>Türkçe</p>
+    </div>
+
+    <section class="galeri gir g6" aria-label="Uygulamadan ekranlar">
+      <div class="serit" tabindex="0">
+        <figure>
+          <img src="ekran-01.webp" width="600" height="1304" alt="Bugün ekranı: sana açık ilan sayısı, uygun ilanlar ve sıradaki ilanlar">
+          <figcaption>Sana açık ilanlar bir bakışta</figcaption>
+        </figure>
+        <figure>
+          <img src="ekran-02.webp" width="600" height="1304" alt="İlanlar ekranı: her ilanda Uygun ya da Şartları kontrol et etiketi" loading="lazy">
+          <figcaption>Başvurabilir misin, hemen gör</figcaption>
+        </figure>
+        <figure>
+          <img src="ekran-03.webp" width="600" height="1304" alt="İlan ayrıntısı: kaynak Resmi Gazete ve son kontrol zamanı" loading="lazy">
+          <figcaption>Kaynağı belli, bilgisi güncel</figcaption>
+        </figure>
+        <figure>
+          <img src="ekran-04.webp" width="600" height="1304" alt="Takibim ekranı: son başvuru günü yaklaşan ilanlar için hatırlatma" loading="lazy">
+          <figcaption>Son başvuruyu kaçırma</figcaption>
+        </figure>
+      </div>
+      <p class="kaydir-ipucu" aria-hidden="true">Kaydırarak diğer ekranlara bak</p>
+    </section>
+  </header>
+
+  <section class="bolum" aria-labelledby="ozellik-baslik">
+    <div class="kap">
+      <p class="bolum-ust">Nasıl yardımcı olur</p>
+      <h2 class="bolum-baslik" id="ozellik-baslik">İlan aramak yerine sana uyanı oku</h2>
+      <ul class="ozellikler">
+        <li class="ozellik">
+          <span class="ozellik-ikon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6.2 7.4V18l-3.6 1.8v-7.4z"/></svg>
+          </span>
+          <h3>Bölümüne ve puanına göre süzer</h3>
+          <p>Her ilanı senin bölümün ve KPSS puanınla karşılaştırır. Emin olunamayan ilan gizlenmez, işaretlenir.</p>
+          <div class="etiketler" aria-hidden="true">
+            <span class="etiket e-evet">Uygun</span>
+            <span class="etiket e-bil">Şartları kontrol et</span>
+          </div>
+        </li>
+        <li class="ozellik">
+          <span class="ozellik-ikon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4.5 1.8 6 1.8 6H4.2S6 14 6 9.5z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg>
+          </span>
+          <h3>Son günü hatırlatır</h3>
+          <p>Takibe aldığın ilanın son başvuru günü yaklaşınca bildirim gelir.</p>
+          <div class="etiketler" aria-hidden="true">
+            <span class="etiket e-sicak">Son 2 gün</span>
+          </div>
+        </li>
+        <li class="ozellik">
+          <span class="ozellik-ikon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7 2.6v5.4c0 4.4-3 7.8-7 9.4-4-1.6-7-5-7-9.4V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>
+          </span>
+          <h3>Kaynağı ve son kontrolü görünür</h3>
+          <p>Her ilanda bilginin alındığı kaynak ve son kontrol zamanı yazar. İlanı resmî kaynağında açıp doğrulayabilirsin.</p>
+          <div class="etiketler" aria-hidden="true">
+            <span class="etiket e-kaynak">Kaynak: Resmî Gazete</span>
+            <span class="etiket e-kaynak">Son kontrol: 7 saat önce</span>
+          </div>
+        </li>
+      </ul>
+
+      <aside class="kapanis" aria-labelledby="kapanis-baslik">
+        <img src="kadroo.png" alt="" width="60" height="60">
+        <h2 id="kapanis-baslik">Bir sonraki ilan sana uyuyorsa haberin olsun</h2>
+        <p>Bölümünü ve puanını bir kez gir, gerisini Kadroo süzsün.</p>
+        <div class="dugmeler">
+          <a class="dugme dugme-apple" href="https://apps.apple.com/app/id6838302573" rel="noopener">
+            <svg aria-hidden="true"><use href="#apple"/></svg>
+            <span class="yazi"><span class="ust">iPhone için</span><span class="ad">App Store'dan indir</span></span>
+          </a>
+          <a class="dugme dugme-play" href="https://play.google.com/store/apps/details?id=com.kamualimtakip.kamualim_app" rel="noopener">
+            <svg aria-hidden="true"><use href="#play"/></svg>
+            <span class="yazi"><span class="ust">Android için</span><span class="ad">Google Play'den indir</span></span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
 </main>
-<script>
-(function(){
-  var ua = navigator.userAgent || "";
-  if (/iPhone|iPad|iPod/i.test(ua)) {
-    location.replace("https://apps.apple.com/app/id6838302573");
-  } else if (/Android/i.test(ua)) {
-    location.replace("https://play.google.com/store/apps/details?id=com.kamualimtakip.kamualim_app");
-  }
-})();
-</script>
+
+<footer>
+  <div class="kap">
+    <p>Kadroo resmî bir devlet uygulaması değildir. İlanları resmî kaynaklarından kontrol et.</p>
+    <nav class="alt-baglantilar" aria-label="Alt bağlantılar">
+      <a href="https://kamualimtakip.github.io/kadroo/">Gizlilik</a>
+    </nav>
+    <p class="telif">© 2026 Muhammet Emin Baytar</p>
+  </div>
+</footer>
+
 </body>
 </html>
