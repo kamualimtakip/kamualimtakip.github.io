@@ -43,6 +43,9 @@ nav a{margin-right:12px}
 <h3>İsteğe bağlı hesap ve yedek</h3>
 <p>Kadroo'yu üye olmadan kullanabilirsin. İstersen Google ya da Apple ile giriş yapabilirsin; o zaman hesap kimliğin, sağlayıcının verdiği e-posta adresin (Apple'da gizli aktarma adresi olabilir) ve verirsen adın; ayrıca yedeğin (profilinin tamamı; takip listen ve notların; başvurmayacakların ve sonraya bıraktıkların; tercih sepetin; izlediğin kurumlar; ilanlara verdiğin şart cevapları; süzgeç ve tema seçimin; bildirim tercihlerin), başka cihazda geri yükleyebilmen için Google Firebase (Authentication ve Firestore, Avrupa Birliği) üzerinde hesabına bağlı olarak saklanır. Aboneliğin de RevenueCat'te bu hesap kimliğine bağlanır. Hukuki sebep, istediğin hizmetin sunulmasıdır (KVKK 5/2-c). Bu bilgiler hesabını silene kadar saklanır; Hesabını nasıl sileceğin <a href="#hesap-silme">Hesap silme</a> bölümünde anlatılır. Hesap ve yedek bilgileri reklam için kullanılmaz.</p>
 
+<h3>Koç'a sorduklarında</h3>
+<p>Yazdığın soru ve kısa profil özetin (öğrenim, bölüm, KPSS puanı, doğum yılı, şehir tercihi, ehliyet ve belge bilgisi; adın ve iletişim bilgin değil) yanıtın hazırlanması için Google Gemini ve Anthropic Claude gibi yapay zekâ destekli araçlarla işlenir; bu araçların sunucuları yurt dışında olabilir. Bu işleme, ilk sorunu göndermeden önce uygulamada verdiğin açık rızana dayanır; rıza vermezsen Koç'a soru gönderilmez, uygulamanın geri kalanı aynen çalışır.</p>
+
 <h3>Yurt dışına aktarım</h3>
 <p>Yukarıdaki sunucular Türkiye dışında, Avrupa Birliği'ndedir. Bildirimleri açarak, giriş yaparak veya "Bize yaz" ile mesaj göndererek bu aktarımı kabul etmiş olursun; istemezsen bildirimleri kapalı tutup uygulamanın geri kalanını aynen kullanabilirsin.</p>
 
@@ -57,6 +60,7 @@ nav a{margin-right:12px}
 <tr><th>Hizmet</th><th>Ne için</th><th>Hangi veri</th></tr>
 <tr><td>Supabase (AB, Frankfurt)</td><td>İlan verisi, bildirim kaydı</td><td>Rastgele kurulum kimliği ve yukarıdaki profil özeti</td></tr>
 <tr><td>Google Firebase (Cloud Messaging, Firestore, Authentication, AB)</td><td>Bildirim iletimi, "Bize yaz", isteğe bağlı giriş ve yedek</td><td>Bildirim anahtarı; "Bize yaz" içeriği; giriş yaparsan hesap kimliği, e-posta ve yedeklenen uygulama verileri</td></tr>
+<tr><td>Google Gemini, Anthropic Claude (yapay zekâ destekli araçlar; sunucular yurt dışında olabilir)</td><td>Koç yanıtlarının hazırlanması (yalnız açık rızanla)</td><td>Yazdığın soru ve kısa profil özetin; ad ve iletişim bilgin değil</td></tr>
 <tr><td>RevenueCat</td><td>Abonelik doğrulama</td><td>Anonim ya da (giriş yaptıysan) hesap kimliği, abonelik durumu</td></tr>
 <tr><td>Google AdMob</td><td>Ödüllü, native ve geçiş reklamı</td><td>Onaya bağlı reklam kimliği ve ölçüm verisi</td></tr>
 <tr><td>Google Firebase Analytics ve Remote Config</td><td>Kullanım sayımı, reklam sınırlarının uzaktan ayarı</td><td>Ad ve kişisel bilgi içermeyen olay sayımları (ör. reklam teklifinin görülmesi); KPSS puanı, bölüm, ilan ve kurum bilgisi gönderilmez</td></tr>
