@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadroo'yu indir</title>
+<meta name="description" content="Kadroo: kamu ilanları, KPSS şartları ve son gün hatırlatması. App Store ve Google Play'de ücretsiz.">
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:#F6F5F2;color:#16181D;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.k{max-width:420px;padding:32px 24px;text-align:center}
+img{width:96px;height:96px;border-radius:24px}
+h1{font-size:30px;margin:18px 0 6px;letter-spacing:-.5px}
+p{color:#6A6D74;font-size:16px;line-height:1.45;margin:0 0 26px}
+a.b{display:block;background:#2747C7;color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px;border-radius:999px;margin:10px 0}
+a.b.i{background:#16181D}
+small{display:block;color:#6A6D74;margin-top:22px;font-size:13px}
+small a{color:#6A6D74}
+</style>
+</head>
+<body>
+<div class="k">
+<img src="https://kadrooapp.github.io/logo_kadroo.png" alt="Kadroo">
+<h1>Kadroo</h1>
+<p>Sana uygun kamu ilanları, KPSS şartları ve son gün hatırlatması. Ücretsiz.</p>
+<a class="b i" id="ios" href="https://apps.apple.com/tr/app/id6838302573">App Store'dan indir</a>
+<a class="b" id="android" href="https://play.google.com/store/apps/details?id=com.kamualimtakip.kamualim_app">Google Play'den indir</a>
+<small><a href="https://kadrooapp.github.io/kadroo/">Gizlilik ve Kullanım Koşulları</a></small>
+</div>
+<script>
+var u=navigator.userAgent||"";
+if(/iPhone|iPad|iPod/i.test(u)){location.replace(document.getElementById("ios").href)}
+else if(/Android/i.test(u)){location.replace(document.getElementById("android").href)}
+</script>
+</body>
+</html>
